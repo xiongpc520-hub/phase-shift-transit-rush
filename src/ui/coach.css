@@ -1,0 +1,4 @@
+.pn-lesson{display:grid;gap:.2rem;padding:.45rem .55rem .5rem;border-top:1px solid #8ab9b666;background:#122832f2;color:#e9f3ee;text-shadow:none}
+.pn-lesson[hidden]{display:none}.pn-lesson small{font:650 9px/1.2 var(--ps-mono),var(--ps-sans);letter-spacing:.08em;color:#a8e7d7}
+.pn-lesson strong{font-size:12px;line-height:1.5;color:#ffdf99}.pn-lesson span{font-size:11px;line-height:1.45}
+@media(max-height:620px){.pn-lesson{padding:.22rem .4rem}.pn-lesson strong,.pn-lesson span{font-size:10px}}

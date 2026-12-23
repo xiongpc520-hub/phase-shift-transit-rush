@@ -1,0 +1,29 @@
+import {tr} from '../i18n';
+export const pages=()=>[['graphics',tr("Graphics","画质"),tr('RENDER','渲染')],['display',tr("Display","显示"),tr('DISPLAY','画面')],['input',tr("Controls","操作"),tr('INPUT','输入')],['sound',tr("Audio","声音"),tr('AUDIO','音频')],['access',tr("Accessibility","辅助"),tr('COMFORT','舒适度')]] as const;
+export type Page=ReturnType<typeof pages>[number][0];
+export const rangeKeys=['fov','volume','ambience','sensitivity','hudScale'] as const;
+export type RangeKey=typeof rangeKeys[number];
+export const rangeText=(k:RangeKey,n:number)=>k==='fov'?Math.round(n)+'°':k==='sensitivity'?n.toFixed(2)+'×':Math.round(n*100)+'%';
+const row=(title:string,help:string,el:string)=>'<label class="ps-opt"><span><strong>'+title+'</strong><small>'+help+'</small></span>'+el+'</label>';
+const sel=(k:string,t:string,h:string,items:[string,string][])=>row(t,h,'<select data-setting="'+k+'">'+items.map(([v,n])=>'<option value="'+v+'"'+(v==='custom'?' disabled':'')+'>'+n+'</option>').join('')+'</select>');
+const range=(k:RangeKey,t:string,h:string,a:number,b:number,step:number)=>row(t,h,'<span class="ps-opt-slider"><output data-output="'+k+'"></output><input data-setting="'+k+'" type="range" min="'+a+'" max="'+b+'" step="'+step+'"></span>');
+const check=(k:string,t:string,h:string)=>row(t,h,'<input type="checkbox" role="switch" data-setting="'+k+'">');
+export function optionsHTML(page:Page,confirm:boolean,fullscreen:boolean,canFull:boolean):string {
+ const options=page==='graphics'?
+  sel('quality',tr("Quality preset","画质预设"),tr("High renders at native resolution. Try Balanced if the frame rate drops.","高画质按屏幕原生像素绘制；卡顿时可先试均衡。"),[['performance',tr("Performance","性能")],['balanced',tr("Balanced","均衡")],['high',tr("High","高画质")],['custom',tr("Custom","自定义")]])+
+  sel('renderScale',tr("3D render scale","3D 渲染比例"),tr("Scales the 3D world only. Menus, text and the crosshair stay at native resolution.","只改变世界画面；菜单、文字和准星仍按原生像素绘制。"),[['1',tr("100% · Native","100% · 原生")],['0.8','80%'],['0.65','65%']])+
+  sel('antiAlias',tr("Anti-aliasing","抗锯齿"),tr("FXAA supports post-processing. MSAA disables post-processing; up to 4×, with FXAA as a fallback.","FXAA 可配合后期。选几何抗锯齿会关闭后期；最高 4×，不支持时回退 FXAA。"),[['msaa',tr("Geometry · MSAA","几何抗锯齿 · MSAA")],['fxaa',tr("FXAA","快速抗锯齿 · FXAA")],['off',tr("Off","关闭")]])+
+  sel('shadows',tr("Scene shadows","场景阴影"),tr("Adjusts nearby shading and projected shadows.","调整近景遮蔽与投影品质。"),[['high',tr("High","高")],['low',tr("Low","低")],['off',tr("Off","关闭")]])+
+  sel('drawDistance',tr("Draw distance","远景距离"),tr("Sets how far into the distance objects remain visible.","距离越远，画面保留的远处物体越多。"),[['480',tr("480 m","480 米")],['240',tr("240 m","240 米")],['120',tr("120 m","120 米")]])+
+  check('postFx',tr("Post-processing","后期效果"),tr("Enables bloom and phase effects. Turning this on switches MSAA to FXAA.","控制辉光与色散。若使用几何抗锯齿，开启后期会切换到 FXAA。")):
+ page==='display'?
+  range('fov',tr("Base field of view","基础视野"),tr("Vertical angle. Higher values show more of your surroundings.","垂直视角；数值越大，周边视野越宽。"),55,95,1)+
+  sel('frameLimit',tr("Frame-rate limit","渲染帧率上限"),tr("Limits rendered frames, not the physics simulation or race clock.","不改变物理步进与比赛时钟。"),[['0',tr("Match display","跟随显示器")],['120','120 FPS'],['60','60 FPS'],['30','30 FPS']])+
+  ('<div class="ps-opt"><span><strong>'+tr("Window mode","窗口模式")+'</strong><small>'+tr("Fullscreen keeps your Windows resolution. Press Esc or F11 to leave.","全屏不会修改 Windows 分辨率。Esc 或 F11 可退出。")+'</small></span><button type="button" class="ps-opt-btn" data-action="opt-full" ')+(canFull?'':'disabled')+'>'+(fullscreen?tr("Leave fullscreen","退出全屏"):canFull?tr("Enter fullscreen","进入全屏"):tr("Fullscreen unavailable","当前视图不支持全屏"))+'</button></div>':
+ page==='input'?range('sensitivity',tr("Mouse sensitivity","鼠标灵敏度"),tr("Adjusts how far you turn for each mouse movement.","相对默认转向速度。"),.25,3,.05)+check('invertY',tr("Invert mouse Y","反转鼠标纵轴"),tr("Move the mouse up to look down.","开启后，上移鼠标会向下看。")):
+ page==='sound'?range('volume',tr("Master volume","总音量"),tr("Sets the volume of all game audio.","控制环境、动作与事件声音的总响度。"),0,1,.05)+range('ambience',tr("Ambient volume","环境音量"),tr("Changes the volume of location ambience relative to master volume.","在总音量基础上调节场景氛围。"),0,1,.05)+check('muted',tr("Mute","静音"),tr("Keeps your saved volumes. Press M during a run to toggle.","保留滑块数值；游戏中也可按 M。")):
+  check('cameraMotion',tr("Camera motion","动态镜头"),tr("Toggle sprint FOV changes, wallrun tilt and other camera movement.","关闭冲刺视野扩张、侧倾等镜头动效。"))+range('hudScale',tr("HUD size","抬头显示大小"),tr("Resizes the instruments and navigation display, not the 3D world.","调整游戏内状态数字与导航提示，不影响三维场景。"),.85,1.3,.05);
+ const nav=pages().map(([id,label,tag],i)=>'<button type="button" data-action="opt-tab" data-page="'+id+'" aria-pressed="'+(page===id)+'"><span>0'+(i+1)+'</span>'+label+'<small>'+tag+'</small></button>').join('');
+ const title=pages().find(x=>x[0]===page)!;
+ return ('<section class="ps-options"><div class="ps-options-head"><div><p class="ps-kicker">'+tr("CONTROL DESK / PREFERENCES","驾驶台 / 偏好设置")+'</p><h1>'+tr("Settings","游戏设置")+'<span>.</span></h1></div><button type="button" class="ps-opt-btn" data-action="opt-back" data-autofocus>'+tr("← Back","← 返回")+'</button></div><div class="ps-options-grid"><nav aria-label="'+tr("Settings categories","设置分类")+'">')+nav+'</nav><section class="ps-options-body"><header><p>'+title[2]+'</p><h2>'+title[1]+'</h2></header>'+options+('</section></div><div class="ps-options-foot"><span aria-live="polite" data-opt-status>'+tr("Changes apply immediately and are saved on this device.","更改即时生效，设置保存在本机。")+'</span>')+(confirm?('<button type="button" data-action="opt-apply-reset">'+tr("Reset settings","确定重置设置")+'</button><button type="button" data-action="opt-cancel-reset">'+tr("Cancel","取消")+'</button>'):('<button type="button" data-action="opt-reset">'+tr("Restore defaults","恢复默认设置")+'</button>'))+'</div></section>';
+}

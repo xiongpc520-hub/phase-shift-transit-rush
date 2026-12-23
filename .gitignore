@@ -1,0 +1,16 @@
+node_modules/
+dist/
+release/
+.runtime-cache/
+.desktop-qa/
+.npm-cache/
+.verify-dist/
+LegacyV5PlayerData/
+PhaseShiftV6PlayerData/
+artifacts/
+*.log
+*.lnk
+.env
+.env.*
+*.pem
+*.key

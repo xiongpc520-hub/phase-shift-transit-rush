@@ -1,0 +1,9 @@
+Phase Shift V6.3 — Windows x64 offline playtest
+The release directory contains a Windows .NET Framework WinForms host, the Microsoft WebView2 SDK loader/managed bindings, the game's built assets, the icon and licenses. It does not contain npm, Vite, a Node executable, a dev server or any source tree. All game assets use a local virtual HTTPS origin; no game server port is opened.
+Runtime prerequisites: Windows x64, .NET Framework 4.6.2 or later, Microsoft Edge WebView2 Runtime, and WebGL 2-capable graphics. The WebView2 runtime is normally present on Windows 11. If missing, download/install the official Microsoft Evergreen Runtime separately before playing; the game never silently installs software. Once prerequisites are present, gameplay is completely local.
+Three.js 0.187.0 — MIT; full notice: licenses/threejs-MIT.txt.
+Microsoft WebView2 SDK 1.0.4402.50 — terms: licenses/Microsoft-WebView2-SDK.txt. Windows updates service the user's installed Microsoft runtime separately.
+The player profile chooser verifies write access; durable fallback locations are tried when the original folder is inaccessible. No OS permissions are changed, no existing save is removed, and a previously successful fallback is preferred on later launches.
+Tested on a single Windows 11 computer. Not a claim of all-GPU compatibility, Steam Deck support, commercial licensing clearance of all creative assets, or Steam approval.
+
+English is the first-launch default; English and Simplified Chinese are bundled offline. The existing V6 profile, record keys and virtual origin are unchanged.

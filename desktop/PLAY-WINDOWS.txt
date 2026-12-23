@@ -1,0 +1,22 @@
+PHASE SHIFT V6.3 | Windows x64 offline playtest
+Extract the complete folder and run PhaseShift.exe. The game requires Windows x64, .NET Framework 4.6.2+, Microsoft Edge WebView2 Runtime and a WebGL 2 capable GPU. No Node, internet connection or administrator privileges are needed during play. If WebView2 is missing, get Microsoft's official Evergreen Runtime: https://developer.microsoft.com/microsoft-edge/webview2/
+
+Language: English is the default. Use Language in the title screen, pause menu, or settings to switch to 简体中文 without restarting. Your choice and V6 records persist. If upgraded from V6.2 without a language selection, English is selected; existing times and ghosts remain. Close any older game before launching this version.
+
+WASD moves; hold Shift to sprint; Space jumps; Ctrl/C slides; right click changes phase; R returns to a checkpoint; Shift+R restarts the route. F11 toggles fullscreen; Esc pauses or returns; Alt+F4 exits. More controls are in the in-game field manual. Records are local to your user. Do not delete the sibling PhaseShiftV6PlayerData folder if portable fallback storage is in use.
+
+Local unsigned playtest, not reviewed or published on Steam. Licenses are in licenses/.
+
+相位冲刺 V6.3 · Windows x64 离线试玩
+双击 PhaseShift.exe。保留整个文件夹，不要仅复制 EXE。无需 Node、命令行、本地服务器或外部浏览器。
+需要 WebGL 2、.NET Framework 4.6.2+ 和微软 WebView2 Runtime。Windows 11 通常已带运行时；若缺失，请自行在微软官方下载 Evergreen Runtime 安装后重开。游戏不会擅自安装软件。有运行时后游戏可离线玩。
+官方下载：https://developer.microsoft.com/microsoft-edge/webview2/
+F11 全屏；Esc 暂停；Alt+F4 退出。点击窗口内「开始」才能用鼠标控制第一人称视角。
+标题或暂停页 → 游戏设置：画质可选性能／均衡／高或自定义，100% 指按屏幕实际像素绘制，不是放大低分辨率。均衡会将三维场景降至 80%，不会缩小菜单。高画质默认原生 FXAA＋后期；手选 MSAA 会关后期，重新开后期会自动用 FXAA。V6 原有的成绩保留。设置还可以调全屏、视野、渲染帧率上限、鼠标纵轴、音量、镜头动效和 HUD 大小。Esc 返回，Tab 和 Shift+Tab 可操作；恢复默认不会清空成绩。
+键盘：WASD 移动，Shift 冲刺，空格跳跃，Ctrl 或 C 滑铲，鼠标右键换相，R 返回检查点，Shift+R 整局重开；其余操作在暂停页的操作手册中。
+游戏会先试写并记住一个可用的长期存档位置，默认是 %LOCALAPPDATA%\PhaseShiftGame\V6\WebView。权限不足时依次尝试当前账户 Saved Games\PhaseShift\V6、独立的本地/漫游数据目录，最后才用游戏旁的 PhaseShiftV6PlayerData\用户SID。不会要求管理员、修改权限、清空旧存档或把玩家记录放进临时目录。若用的是便携回退，请同时保留 PhaseShiftV6PlayerData 文件夹。旧浏览器版记录独立。
+这是本地未签名试玩包，不是 Steam 已审核版本。只使用可信来源的完整游戏目录；第三方许可见 licenses/。
+
+V6.2：改善高刷新率跑动与切相、加速板时的镜头平移，沿用 V6.1 的设置与个人纪录，保留历史分段、幽灵和计时规则。
+
+V6.3：首次默认英文；可在标题、暂停及设置中切换为简体中文，无需重启。语言不会影响成绩、幽灵或其它设置。

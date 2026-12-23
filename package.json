@@ -1,0 +1,24 @@
+{
+  "name": "phase-shift",
+  "version": "0.6.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:physics": "tsx tests/verify_physics.ts",
+    "test": "node scripts/check-all.mjs",
+    "package:win": "npm run build && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-webview-v63.ps1"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
