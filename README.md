@@ -4,7 +4,7 @@
 
 A first-person 3D parkour time-trial game set in a futuristic transit network. Shift between two phases, sprint, slide, and wall-jump through four routes.
 
-**[Play the free browser build on itch.io](https://xbeeear.itch.io/phase-shift-transit-rush)** · **[Watch the gameplay trailer](https://youtu.be/9ygH8B5j7Lg)**
+**[Play on GitHub Pages](https://xiongpc520-hub.github.io/phase-shift-transit-rush/)** · **[Play the free browser build on itch.io](https://xbeeear.itch.io/phase-shift-transit-rush)** · **[Watch the gameplay trailer](https://youtu.be/9ygH8B5j7Lg)**
 
 Current public development build: V6.3 (0.6.3), December 2026. Desktop keyboard and mouse are recommended. This is an independent development project, not a Steam release.
 
